@@ -1,0 +1,9 @@
+{
+  "name": "estoura",
+  "version": "1.0.0",
+  "description": "Um cartão de Ano-Novo: estoure o champanhe e as bolhas formam a foto das amigas.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node server.mjs", "test": "node --test" }
+}

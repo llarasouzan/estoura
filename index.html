@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estoura! Feliz 2027, meninas</title>
+  <meta name="description" content="Estoure o champanhe e veja o que as bolhas formam.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a80f2b">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/estoura.css" rel="stylesheet">
+</head>
+<body data-act="bottle">
+  <canvas id="party" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <span class="clock" id="clock"></span>
+    <button class="btn btn-ghost" id="btnSound" type="button" aria-pressed="true" aria-label="Som"><i class="bi bi-volume-up" aria-hidden="true"></i></button>
+  </header>
+
+  <main>
+    <section class="act-bottle" id="actBottle">
+      <h1 class="year" aria-label="2027"><span>20</span><span>27</span></h1>
+      <div class="bottle" id="bottle">
+        <svg viewBox="0 0 200 640" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass"><stop offset="0" stop-color="#07231b"/><stop offset=".28" stop-color="#1c6249"/><stop offset=".6" stop-color="#0d3a2b"/><stop offset="1" stop-color="#041510"/></linearGradient>
+            <linearGradient id="foil"><stop offset="0" stop-color="#a8741d"/><stop offset=".3" stop-color="#ffe7a3"/><stop offset=".62" stop-color="#dda53a"/><stop offset="1" stop-color="#7d5210"/></linearGradient>
+            <linearGradient id="corkFill"><stop offset="0" stop-color="#b5834c"/><stop offset=".4" stop-color="#ecc792"/><stop offset="1" stop-color="#94632f"/></linearGradient>
+            <clipPath id="body"><path d="M78 62h44v128c0 70 62 78 62 170v254q0 20-20 20H36q-20 0-20-20V360c0-92 62-100 62-170z"/></clipPath>
+          </defs>
+          <g clip-path="url(#body)">
+            <path fill="url(#glass)" d="M0 60h200v580H0z"/>
+            <path fill="url(#foil)" d="M60 60h80v186q-40 26-80 0z"/>
+            <path d="M60 100q40 12 80 0M60 238q40 26 80 0" fill="none" stroke="#7d5210" stroke-width="2.500"/>
+            <path fill="#fff1da" d="M0 366q100 22 200 0v138q-100 22-200 0z"/>
+            <path d="M0 376q100 22 200 0M0 494q100 22 200 0" fill="none" stroke="#a80f2b" stroke-width="2.500"/>
+            <text x="100" y="414" class="lbl small">Reserva das</text>
+            <text x="100" y="452" class="lbl">Amigas</text>
+            <text x="100" y="485" class="lbl small">safra 2027</text>
+            <path d="M34 350c2-52 40-74 52-128" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="7" stroke-linecap="round"/>
+            <path d="M170 380v250h30V360z" fill="#02100b" opacity=".34"/>
+          </g>
+          <g id="cork">
+            <path fill="url(#corkFill)" d="M82 74V40q-12-6-10-20 2-14 28-14t28 14q2 14-10 20v34z"/>
+            <path d="M76 26q24 8 48 0M84 40l-4 40M116 40l4 40M80 62q20 8 40 0" fill="none" stroke="#5f3f12" stroke-width="2.500"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hold">
+        <p id="hint">Meninas, tem surpresa na garrafa.</p>
+        <button class="btn btn-hold btn-lg" id="btnHold" type="button"><span>Segure para estourar</span></button>
+      </div>
+    </section>
+
+    <section class="act-photo" id="actPhoto" aria-hidden="true" inert>
+      <figure class="print" id="print"><div class="window" id="window"><img id="photo" src="assets/amigas.jpg" width="1080" height="1548" alt="Quatro amigas abraçadas e sorrindo, todas de preto, em um bar enfeitado com bandeirinhas"></div></figure>
+      <div class="words">
+        <div class="speech" id="speech" aria-live="polite">
+          <h2 id="title" tabindex="-1">Um brinde a cada uma</h2>
+          <p class="names" id="names" hidden></p>
+          <p id="text">Toque nas taças.</p>
+        </div>
+        <div class="flutes" id="flutes"></div>
+        <form class="share" id="share" autocomplete="off" hidden>
+          <label for="note">Mude o recado e mande para as meninas</label>
+          <input class="form-control" id="note" maxlength="90">
+          <div class="row-actions">
+            <button class="btn btn-main" type="submit"><i class="bi bi-link-45deg" aria-hidden="true"></i>Copiar link</button>
+            <button class="btn btn-dark-solid" id="btnStory" type="button"><i class="bi bi-image" aria-hidden="true"></i>Imagem para o story</button>
+            <button class="btn btn-ghost wide" id="btnAgain" type="button">Estourar de novo</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="bubbles" aria-hidden="true"></canvas>
+
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
