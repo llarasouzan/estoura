@@ -2,6 +2,8 @@
 
 Um cartão de Ano-Novo para as amigas. Você segura a garrafa até ela estourar, e as bolhas de champanhe sobem e formam a nossa foto.
 
+**[Abrir o Estoura!](https://laraemi.github.io/estoura/)**
+
 ![Foto de quatro amigas ao lado de "Feliz 2027", com bandeirinhas caindo](docs/estoura.jpg)
 
 ## Como funciona
